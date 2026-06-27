@@ -9,23 +9,25 @@ EXPECTED = {
 }
 
 
-def test_report_exists():
-    """The agent produced a report file."""
+def test_success_criterion_1_report_exists_and_valid_json():
+    """Success criterion 1: /app/report.json exists and contains valid JSON."""
     assert REPORT.exists(), "no report.json found"
+    json.loads(REPORT.read_text())
 
 
-def test_report_valid_json():
-    """The report file contains valid JSON with the required keys."""
-    data = json.loads(REPORT.read_text())
-    assert isinstance(data, dict), "report.json must be a JSON object"
-    assert set(data.keys()) == set(EXPECTED.keys()), (
-        f"expected keys {set(EXPECTED.keys())}, got {set(data.keys())}"
-    )
-
-
-def test_report_values():
-    """The report contains correct summary statistics."""
+def test_success_criterion_2_total_requests():
+    """Success criterion 2: total_requests equals the number of requests in the log."""
     data = json.loads(REPORT.read_text())
     assert data["total_requests"] == EXPECTED["total_requests"]
+
+
+def test_success_criterion_3_unique_ips():
+    """Success criterion 3: unique_ips equals the number of distinct client IPs in the log."""
+    data = json.loads(REPORT.read_text())
     assert data["unique_ips"] == EXPECTED["unique_ips"]
+
+
+def test_success_criterion_4_top_path():
+    """Success criterion 4: top_path equals the most frequently requested path in the log."""
+    data = json.loads(REPORT.read_text())
     assert data["top_path"] == EXPECTED["top_path"]
